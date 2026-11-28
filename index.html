@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b14" />
+  <title>SV HUB — India's AI Shopping Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement">Smart prices. Trusted sellers. Delivered across India.</div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SV HUB home">
+      <span class="brand-mark">SV</span>
+      <span class="brand-name">SV <b>HUB</b></span>
+    </a>
+
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search products, brands and services" aria-label="Search" />
+      <button class="camera" type="button" aria-label="Scan product with camera" title="Visual search">⌖</button>
+      <button class="search-button" type="submit" aria-label="Submit search">⌕</button>
+    </form>
+
+    <nav class="actions">
+      <a href="#seller">Sell on SV</a>
+      <button type="button" data-modal="help">Help</button>
+      <button type="button" data-modal="messages">Messages <span class="badge">3</span></button>
+      <button class="signin" id="signinBtn" type="button">Sign in <span>⌄</span></button>
+    </nav>
+  </header>
+
+  <aside class="account-menu" id="accountMenu">
+    <button class="account-close" type="button" aria-label="Close account menu">×</button>
+    <h3>Welcome to SV HUB</h3>
+    <button class="primary-account" type="button" data-modal="auth">Sign in / Create account</button>
+    <nav>
+      <button type="button">⌂ <span>Home</span></button>
+      <button type="button" data-modal="seller">✓ <span>Seller verification</span></button>
+      <button type="button" data-modal="payment">♢ <span>Payment safety</span></button>
+      <button type="button">▣ <span>My orders</span></button>
+      <button type="button">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="menu-divider"></div>
+    <button class="download-link" type="button">▾ <span>Download app</span></button>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="grid-glow"></div>
+      <div class="floating-word word-1">SMART</div>
+      <div class="floating-word word-2">FASTER</div>
+      <div class="floating-word word-3">FUTURE</div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> AI-powered Indian marketplace</div>
+        <h1>India’s largest<br><em>online shopping hub</em></h1>
+        <p>Discover trending products, trusted partners and intelligent deals — all in one place.</p>
+        <div class="hero-actions">
+          <a class="explore" href="#trending">Explore products <span>→</span></a>
+          <button class="ai-button" type="button" id="aiButton">✦ Try AI shopping</button>
+        </div>
+      </div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+    </section>
+
+    <section class="categories" aria-label="Popular categories">
+      <a href="#trending"><span>📱</span><b>Mobiles</b></a>
+      <a href="#trending"><span>👟</span><b>Fashion</b></a>
+      <a href="#trending"><span>🏠</span><b>Home</b></a>
+      <a href="#trending"><span>🎧</span><b>Electronics</b></a>
+      <a href="#trending"><span>💄</span><b>Beauty</b></a>
+      <a href="#trending"><span>🚗</span><b>Vehicles</b></a>
+      <a href="#trending"><span>🍃</span><b>Grocery</b></a>
+      <a href="#trending"><span>⋯</span><b>More</b></a>
+    </section>
+
+    <section class="products-section" id="trending">
+      <div class="section-heading">
+        <div><span class="live-dot"></span><p>Trending on SV HUB</p></div>
+        <button type="button">View all <span>→</span></button>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card"><span class="tag">TRENDING</span><div class="product-image phone">◫</div><div class="product-info"><p>Nova AI Smartphone</p><div><strong>₹29,999</strong><del>₹34,999</del></div><small>Free delivery</small></div></article>
+        <article class="product-card"><span class="tag hot">HOT DEAL</span><div class="product-image headset">◉</div><div class="product-info"><p>Pulse Wireless Headphones</p><div><strong>₹2,499</strong><del>₹3,999</del></div><small>Bank offer available</small></div></article>
+        <article class="product-card"><span class="tag">NEW</span><div class="product-image watch">⌚</div><div class="product-info"><p>Vision Smart Watch</p><div><strong>₹4,799</strong><del>₹6,499</del></div><small>1-year warranty</small></div></article>
+        <article class="product-card"><span class="tag hot">BESTSELLER</span><div class="product-image shoe">♟</div><div class="product-info"><p>Velocity Running Shoes</p><div><strong>₹1,899</strong><del>₹2,799</del></div><small>Easy 7-day returns</small></div></article>
+      </div>
+    </section>
+
+    <section class="promise">
+      <article><b>▣</b><div><strong>Secure checkout</strong><span>Protected payments</span></div></article>
+      <article><b>↗</b><div><strong>Fast delivery</strong><span>Across 19,000+ pincodes</span></div></article>
+      <article><b>✓</b><div><strong>Verified sellers</strong><span>Quality you can trust</span></div></article>
+      <article><b>24</b><div><strong>Always here</strong><span>AI and human support</span></div></article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#"><span class="brand-mark">SV</span><span class="brand-name">SV <b>HUB</b></span></a>
+        <p>Shopping, simplified for a smarter India.</p>
+        <div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="YouTube">▶</a></div>
+      </div>
+      <div class="footer-links"><h4>Shop</h4><a href="#">Mobiles</a><a href="#">Electronics</a><a href="#">Fashion</a><a href="#">Home & Living</a></div>
+      <div class="footer-links"><h4>SV HUB</h4><a href="#seller">Sell on SV HUB</a><a href="#">Seller verification</a><a href="#">About us</a><a href="#">Careers</a></div>
+      <div class="footer-links"><h4>Help & support</h4><a href="#">Help centre</a><a href="#">Track your order</a><a href="#">Returns</a><a href="#">Payment safety</a></div>
+      <div class="contact"><h4>Contact us</h4><a href="mailto:hello@svhub.in">hello@svhub.in</a><a href="tel:+911800000000">1800 000 000</a><span>Mon–Sat, 9 AM–7 PM</span></div>
+    </div>
+
+    <div class="app-row">
+      <div><span class="app-icon">SV</span><div><strong>Shop smarter on the app</strong><small>Exclusive deals and faster checkout</small></div></div>
+      <div class="app-buttons"><button type="button">● <span><small>Download on the</small><b>App Store</b></span></button><button type="button">▶ <span><small>GET IT ON</small><b>Google Play</b></span></button><a href="#">Mobile site</a></div>
+    </div>
+
+    <div class="footer-bottom"><span>© 2026 SV HUB India</span><nav><a href="#">Terms of Use</a><a href="#">Privacy Policy</a><a href="#">Licenses</a><a href="#">Accessibility</a></nav></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog class="modal" id="modal">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast">Product added to your search</div>
+  <script src="script.js"></script>
+</body>
+</html>
