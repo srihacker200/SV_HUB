@@ -1,44 +1,39 @@
 # SV HUB
 
-SV HUB is a responsive Indian marketplace starter with an Express/Node.js API, MongoDB persistence, phone OTP sign-in, Razorpay order checkout, and an optional Gemini-powered shopping chatbot.
+SV HUB is a marketplace MVP with a Node.js/Express API, MongoDB catalog/cart/order storage, Firebase email-link authentication, and a free rule-based shopping assistant. Razorpay is intentionally not enabled yet.
 
-## Run locally
+## Local development
 
-Requirements: Node.js 20+ and a MongoDB database (local or MongoDB Atlas).
+Use Node.js 20+ and MongoDB Atlas or local MongoDB.
 
-1. `npm install`
-2. Copy `.env.example` to `.env` and set `MONGODB_URI`, `JWT_SECRET` and `OTP_SECRET`.
-3. For local OTP testing without an SMS provider, keep `NODE_ENV=development`; the OTP is printed to the server console. Never use this mode in production.
-4. Run `npm run dev` and open `http://localhost:3000`.
+1. Run `npm install`.
+2. Copy `.env.example` to `.env`; configure `MONGODB_URI`, `JWT_SECRET`, and `FIREBASE_SERVICE_ACCOUNT_JSON`.
+3. Set the Firebase web config in `index.html` as shown below; the web config is public Firebase client configuration, not a server credential.
+4. Add `localhost` to Firebase Authentication > Settings > Authorized domains. Enable Authentication > Sign-in method > Email/Password (email link sign-in uses this provider).
+5. Run `npm start` and visit `http://localhost:3000`.
 
-The first successful database connection seeds four sample products if the products collection is empty. The API health endpoint is `/api/health`.
+## Firebase setup
 
-## Deploy on Render
+The browser uses Firebase Authentication email-link sign-in (passwordless; it sends a sign-in link, not a numeric OTP). Set the web app config in `index.html` in the `window.SV_HUB_FIREBASE_CONFIG` object. Add your Render service domain and localhost to Firebase Authentication's authorized domains.
 
-The included `render.yaml` defines a Node web service. Connect this repository to Render and configure the environment variables in the Render dashboard:
+For the backend, open Firebase Console > Project settings > Service accounts > Generate new private key. Store the complete JSON privately in Render as `FIREBASE_SERVICE_ACCOUNT_JSON`. Never commit or share the service-account JSON. The backend verifies Firebase ID tokens with Firebase Admin, then issues an SV HUB API session token.
 
-- `MONGODB_URI`: MongoDB Atlas connection string; allow Render's outbound network access in Atlas Network Access (or configure an appropriate allowlist).
-- `JWT_SECRET` and `OTP_SECRET`: long, unique random secrets. Render can generate these when prompted by the blueprint.
-- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`: begin with Razorpay test-mode keys. Never put secrets in frontend code or commit them.
-- `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`: required for real SMS OTP delivery in production.
-- `GEMINI_API_KEY`: optional; enables AI chatbot responses. Without it, the chatbot/API returns a safe demo response.
-- `CORS_ORIGIN`: optional comma-separated origin allowlist if hosting the frontend separately. Same-origin Render deployment needs no CORS configuration.
+## Render deployment
 
-Render uses `npm install` and `npm start`; the health check is `/api/health`. Keep the Render service and database credentials private.
+Connect this repository to Render as a Node web service. Build command: `npm install`; start command: `npm start`; health check path: `/api/health`. Set `MONGODB_URI`, `JWT_SECRET` (at least 32 random characters), and `FIREBASE_SERVICE_ACCOUNT_JSON` in the Render dashboard. MongoDB Atlas must allow connections from the Render service. Configure `CORS_ORIGIN` only if you host the site separately; for same-origin hosting, leave it empty.
 
-## API overview
+## API
 
-- `GET /api/health` — service/database status
-- `GET /api/products?q=&category=` — product catalog search
-- `POST /api/auth/otp/request` — `{ "phone": "+919876543210" }`
-- `POST /api/auth/otp/verify` — `{ "phone": "+919876543210", "otp": "123456" }`; returns a 7-day bearer token
-- `GET /api/auth/me` — current account (Bearer token)
-- `GET /api/cart`, `POST /api/cart/items`, `DELETE /api/cart/items/:productId` — authenticated cart
-- `POST /api/orders/checkout` — creates a Razorpay order from the signed-in user's cart
-- `POST /api/orders/verify-payment` — verifies Razorpay's payment signature on the server
-- `GET /api/orders` — signed-in user's order history
-- `POST /api/chat` — `{ "message": "Help me choose headphones" }`
+- `GET /api/health` — service, MongoDB, Firebase configuration status
+- `POST /api/auth/firebase/session` — verifies Firebase ID token and returns API JWT
+- `GET /api/auth/me` — current account (Bearer JWT)
+- `GET /api/products?q=&category=` — search active products
+- `GET /api/cart`, `POST /api/cart/items`, `DELETE /api/cart/items/:productId` — signed-in cart
+- `POST /api/orders`, `GET /api/orders` — creates an unpaid order and lists order history
+- `POST /api/chat` — rule-based shopping FAQ helper (no paid AI key)
 
-## Important production notes
+The app seeds sample products when the MongoDB products collection is empty. Orders are explicitly unpaid: there is no Razorpay checkout, and do not accept offline payment based on this API.
 
-This is an initial full-stack MVP, not a fully audited commerce platform. The included OTP flow supports Twilio SMS; production accounts must configure a verified sender and comply with local telecom regulations. Razorpay checkout needs a frontend Razorpay Checkout.js integration and live/test credentials before customers can pay; the backend intentionally keeps the secret key server-side. Add product/seller administration, address and shipping workflows, refund/webhook handling, monitoring, privacy/terms review, and security testing before launching to customers. The current public storefront can show sample/static products; API integration into every UI interaction is a follow-up frontend task.
+## Important
+
+This is an MVP, not a production-ready marketplace. Before launch, build admin and seller controls, product administration, shipping/address/tax/refund workflows, order cancellation and idempotency, privacy/terms pages, backups, monitoring and security tests. Email-link availability and quotas depend on Firebase's current plan and project configuration. Never commit database credentials or private keys. If a database URI/password has ever been posted publicly, rotate it in MongoDB Atlas.
